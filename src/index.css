@@ -1,0 +1,180 @@
+@import "tailwindcss";
+
+@theme {
+  --color-limestone: #F5F2EB;
+  --color-limestone-deep: #EDE8DE;
+  --color-limestone-soft: #FAF8F4;
+  --color-ink: #1C1A17;
+  --color-ink-muted: #5C564D;
+  --color-hairline: #DCD6CA;
+  --color-hairline-strong: #C4BCAE;
+  --color-terracotta: #9E5A3C;
+  --color-terracotta-deep: #7E452C;
+
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-limestone);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    &:focus-visible {
+      outline: 1.5px solid var(--color-terracotta);
+      outline-offset: 2px;
+    }
+  }
+}
+
+/* Custom hairline architectural range slider */
+input[type="range"].arch-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 24px;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].arch-slider::-webkit-slider-runnable-track {
+  height: 1px;
+  background: #C4BCAE;
+}
+
+input[type="range"].arch-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 20px;
+  margin-top: -9.5px;
+  background: #1C1A17;
+  border: 1px solid #1C1A17;
+  border-radius: 0;
+  transition: background-color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input[type="range"].arch-slider:hover::-webkit-slider-thumb,
+input[type="range"].arch-slider:focus-visible::-webkit-slider-thumb {
+  background: #9E5A3C;
+  border-color: #9E5A3C;
+  transform: scaleY(1.08);
+}
+
+input[type="range"].arch-slider::-moz-range-track {
+  height: 1px;
+  background: #C4BCAE;
+}
+
+input[type="range"].arch-slider::-moz-range-thumb {
+  width: 12px;
+  height: 20px;
+  background: #1C1A17;
+  border: 1px solid #1C1A17;
+  border-radius: 0;
+  transition: background-color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input[type="range"].arch-slider:hover::-moz-range-thumb,
+input[type="range"].arch-slider:focus-visible::-moz-range-thumb {
+  background: #9E5A3C;
+  border-color: #9E5A3C;
+}
+
+/* Tactile material surface studies (used on Practice page) */
+.swatch-limestone {
+  background-color: #E8E2D5;
+  background-image:
+    radial-gradient(circle at 22% 30%, rgba(185, 174, 155, 0.35) 0%, transparent 45%),
+    radial-gradient(circle at 78% 72%, rgba(255, 252, 245, 0.5) 0%, transparent 40%),
+    linear-gradient(128deg, rgba(160, 148, 128, 0.14) 0%, transparent 48%, rgba(160, 148, 128, 0.12) 100%);
+}
+
+.swatch-plaster {
+  background-color: #EAE4D9;
+  background-image:
+    linear-gradient(115deg, rgba(255, 255, 255, 0.45) 0%, rgba(212, 202, 186, 0.25) 45%, rgba(235, 228, 214, 0.1) 100%),
+    radial-gradient(ellipse at 65% 25%, rgba(188, 175, 154, 0.24) 0%, transparent 55%),
+    radial-gradient(ellipse at 20% 80%, rgba(255, 252, 247, 0.5) 0%, transparent 50%);
+}
+
+.swatch-iroko {
+  background-color: #7D5B3E;
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(42, 27, 15, 0.26) 0px,
+    rgba(42, 27, 15, 0.26) 2px,
+    transparent 2px,
+    transparent 11px,
+    rgba(165, 128, 92, 0.18) 11px,
+    rgba(165, 128, 92, 0.18) 14px
+  );
+}
+
+.swatch-bronze {
+  background-color: #3D362E;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 240, 214, 0.04) 0px,
+      rgba(255, 240, 214, 0.04) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    linear-gradient(135deg, #4E453A 0%, #2C2620 55%, #463D32 100%);
+}
+
+.swatch-terracotta {
+  background-color: #A7684B;
+  background-image:
+    radial-gradient(circle at 30% 40%, rgba(209, 146, 114, 0.28) 0%, transparent 50%),
+    radial-gradient(circle at 75% 75%, rgba(92, 46, 28, 0.25) 0%, transparent 52%),
+    linear-gradient(180deg, rgba(255, 240, 230, 0.08) 0%, rgba(65, 32, 18, 0.12) 100%);
+}
+
+.swatch-concrete {
+  background-color: #B9B4AA;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(68, 63, 56, 0.16) 0px,
+      rgba(68, 63, 56, 0.16) 1px,
+      transparent 1px,
+      transparent 28px
+    ),
+    linear-gradient(100deg, rgba(255, 255, 255, 0.14) 0%, transparent 45%, rgba(70, 65, 58, 0.12) 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

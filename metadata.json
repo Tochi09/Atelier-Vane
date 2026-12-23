@@ -1,0 +1,6 @@
+{
+  "name": "Atelier Vane",
+  "description": "Boutique architectural and interior design studio shaping spaces through light, stone, and quiet permanence across London, Lisbon, and Lagos.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
