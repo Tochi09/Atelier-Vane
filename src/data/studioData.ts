@@ -1,3 +1,7 @@
+import bairroApothecaryImg from '../assets/images/bairro-apothecary.jpeg';
+import victoriaPavilionImg from '../assets/images/victoria-pavilion.jpeg';
+import mayfairLimestoneImg from '../assets/images/mayfair-residence.jpeg';
+
 export type Typology = 'Residential' | 'Hospitality' | 'Cultural & Retail';
 
 export type ServiceTierId = 'concept' | 'full' | 'turnkey';
@@ -308,7 +312,7 @@ export const PROJECTS: ProjectItem[] = [
     areaSqm: 145,
     year: 2024,
     keyMaterials: 'Marmorino Plaster, Aged Brass, Cedar',
-    image: '/src/assets/images/0ac6b9-2-v3.jpg',
+    image: bairroApothecaryImg,
     imageAlt: 'Bairro Alto Apothecary in Lisbon',
     client: 'Botânica do Tejo',
     status: 'Completed',
@@ -343,7 +347,7 @@ export const PROJECTS: ProjectItem[] = [
     areaSqm: 520,
     year: 2023,
     keyMaterials: 'Exposed Concrete, Laterite Stone, Bronze',
-    image: '/src/assets/images/1xjpgxf920bb.jpg',
+    image: victoriaPavilionImg,
     imageAlt: 'Victoria Island Pavilion in Lagos',
     client: 'Kora Dining & Arts',
     status: 'Completed',
@@ -378,7 +382,7 @@ export const PROJECTS: ProjectItem[] = [
     areaSqm: 260,
     year: 2023,
     keyMaterials: 'Portland Stone, Limewash, Brushed Oak',
-    image: '/src/assets/images/6fbf96de-f125-5c89-9775-269c8b4a02ad.jpg',
+    image: mayfairLimestoneImg,
     imageAlt: 'Mayfair Limestone Residence in London',
     client: 'Private Collector',
     status: 'Completed',

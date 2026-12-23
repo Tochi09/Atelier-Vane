@@ -26,7 +26,7 @@ export function OverviewPage() {
     <div>
       {/* 1. Asymmetric Editorial Hero */}
       <section className="max-w-[1440px] mx-auto px-6 md:px-10 lg:px-14 pt-10 md:pt-14 pb-16 md:pb-20">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch lg:items-center">
           {/* Left Typographic Column */}
           <div className="lg:col-span-5 flex flex-col justify-between gap-10 py-2">
             <div className="space-y-6">
@@ -40,10 +40,12 @@ export function OverviewPage() {
                 </p>
               </StoneReveal>
 
-              <h1 className="font-serif text-[44px] sm:text-[54px] lg:text-[62px] leading-[1.03] tracking-[-0.02em] text-[#1C1A17] max-w-[14ch]">
+              <h1 className="font-serif text-[44px] sm:text-[54px] lg:text-[3.5rem] xl:text-[4rem] leading-[1.05] tracking-[-0.02em] text-[#1C1A17] max-w-[16ch]">
                 <MaskedLine delay={0.08}>Spaces shaped by</MaskedLine>
                 <MaskedLine delay={0.18}>light, stone, and</MaskedLine>
-                <MaskedLine delay={0.28}>quiet permanence.</MaskedLine>
+                <MaskedLine delay={0.28}>
+                  <span className="whitespace-nowrap">quiet permanence.</span>
+                </MaskedLine>
               </h1>
             </div>
 
@@ -91,7 +93,7 @@ export function OverviewPage() {
                       src={HERO_IMAGE.src}
                       alt={HERO_IMAGE.alt}
                       fallbackTitle={heroProject.title}
-                      aspectClass="aspect-[4/3] lg:h-full lg:aspect-auto lg:min-h-[540px]"
+                      aspectClass="aspect-[4/3] lg:h-[540px] lg:max-h-[540px] lg:aspect-auto"
                       imgClassName="group-hover:scale-[1.03]"
                       priority
                     />

@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Menu, X } from 'lucide-react';
 import { EASE_ARCHITECTURAL, ReadingProgressBar } from './MotionPrimitives';
 
 interface LayoutProps {
@@ -32,11 +31,16 @@ export function Layout({ children }: LayoutProps) {
 
   useEffect(() => {
     if (!menuOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setMenuOpen(false);
     };
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
   }, [menuOpen]);
 
   return (
@@ -108,9 +112,19 @@ export function Layout({ children }: LayoutProps) {
               onClick={() => setMenuOpen((prev) => !prev)}
               aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
               aria-expanded={menuOpen}
-              className="md:hidden inline-flex items-center justify-center w-10 h-10 border border-[#DCD6CA] text-[#1C1A17] hover:border-[#1C1A17] transition-colors"
+              aria-controls="mobile-navigation-drawer"
+              className="md:hidden relative inline-flex items-center justify-center w-10 h-10 border border-[#DCD6CA] text-[#1C1A17] hover:border-[#1C1A17] transition-colors"
             >
-              {menuOpen ? <X className="w-4 h-4" strokeWidth={1.5} /> : <Menu className="w-4 h-4" strokeWidth={1.5} />}
+              <motion.span
+                animate={menuOpen ? { rotate: 45, y: 0 } : { rotate: 0, y: -4 }}
+                transition={{ duration: 0.24, ease: EASE_ARCHITECTURAL }}
+                className="absolute w-5 h-px bg-current"
+              />
+              <motion.span
+                animate={menuOpen ? { rotate: -45, y: 0 } : { rotate: 0, y: 4 }}
+                transition={{ duration: 0.24, ease: EASE_ARCHITECTURAL }}
+                className="absolute w-5 h-px bg-current"
+              />
             </button>
           </div>
         </div>
@@ -121,36 +135,95 @@ export function Layout({ children }: LayoutProps) {
         {/* Animated Mobile navigation drawer */}
         <AnimatePresence>
           {menuOpen && (
-            <motion.div
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: 'auto' }}
-              exit={{ opacity: 0, height: 0 }}
-              transition={{ duration: 0.35, ease: EASE_ARCHITECTURAL }}
-              className="md:hidden overflow-hidden border-t border-[#DCD6CA] bg-[#F5F2EB]"
-            >
-              <nav aria-label="Mobile" className="px-6 py-4 flex flex-col divide-y divide-[#DCD6CA]">
-                {[...NAV_LINKS, { to: '/inquire', label: 'Inquire', end: false }].map((item, idx) => (
-                  <motion.div
-                    key={item.to}
-                    initial={{ opacity: 0, x: -10 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.05 + idx * 0.04, duration: 0.35, ease: EASE_ARCHITECTURAL }}
+            <div className="md:hidden fixed inset-0 z-50">
+              <motion.button
+                type="button"
+                aria-label="Close navigation menu"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.28, ease: EASE_ARCHITECTURAL }}
+                onClick={() => setMenuOpen(false)}
+                className="absolute inset-0 h-full w-full bg-[#1C1A17]/40 backdrop-blur-xs"
+              />
+              <motion.aside
+                id="mobile-navigation-drawer"
+                role="dialog"
+                aria-modal="true"
+                aria-label="Mobile navigation"
+                initial={{ x: '100%' }}
+                animate={{ x: 0 }}
+                exit={{ x: '100%' }}
+                transition={{ duration: 0.52, ease: EASE_ARCHITECTURAL }}
+                className="absolute right-0 top-0 flex h-dvh w-[82vw] max-w-sm flex-col border-l border-[#DCD6CA] bg-[#F5F2EB] px-7 pb-8 pt-6 shadow-2xl"
+              >
+                <div className="flex items-center justify-between border-b border-[#DCD6CA] pb-5">
+                  <span className="text-[11px] tracking-[0.12em] text-[#5C564D]">
+                    ATELIER VANE
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setMenuOpen(false)}
+                    aria-label="Close navigation menu"
+                    className="inline-flex h-10 w-10 items-center justify-center border border-[#DCD6CA] text-[#1C1A17] hover:border-[#1C1A17] transition-colors"
                   >
-                    <NavLink
-                      to={item.to}
-                      end={item.end}
-                      className={({ isActive }) =>
-                        `block py-4 font-serif text-2xl transition-colors ${
-                          isActive ? 'text-[#9E5A3C]' : 'text-[#1C1A17]'
-                        }`
-                      }
-                    >
-                      {item.label}
-                    </NavLink>
-                  </motion.div>
-                ))}
-              </nav>
-            </motion.div>
+                    <span className="relative block h-5 w-5">
+                      <span className="absolute left-0 top-1/2 h-px w-full rotate-45 bg-current" />
+                      <span className="absolute left-0 top-1/2 h-px w-full -rotate-45 bg-current" />
+                    </span>
+                  </button>
+                </div>
+
+                <nav aria-label="Mobile" className="flex flex-col pt-7">
+                  {[...NAV_LINKS, { to: '/inquire', label: 'Inquire', end: false }].map(
+                    (item, idx) => (
+                      <motion.div
+                        key={item.to}
+                        initial={{ opacity: 0, y: 16 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{
+                          delay: 0.12 + idx * 0.07,
+                          duration: 0.42,
+                          ease: EASE_ARCHITECTURAL,
+                        }}
+                        className="border-b border-[#DCD6CA]"
+                      >
+                        <NavLink
+                          to={item.to}
+                          end={item.end}
+                          className={({ isActive }) =>
+                            `flex items-baseline gap-4 py-5 font-serif text-[32px] leading-none transition-colors ${
+                              isActive ? 'text-[#9E5A3C]' : 'text-[#1C1A17]'
+                            }`
+                          }
+                        >
+                          <span className="font-sans text-[11px] tracking-[0.08em] text-[#9E5A3C]">
+                            {String(idx + 1).padStart(2, '0')}
+                          </span>
+                          <span>{item.label}</span>
+                        </NavLink>
+                      </motion.div>
+                    )
+                  )}
+                </nav>
+
+                <div className="mt-auto space-y-6">
+                  <p className="text-[12px] tracking-[0.04em] text-[#5C564D]">
+                    London <span className="mx-1 text-[#9E5A3C]">·</span> Lisbon
+                    <span className="mx-1 text-[#9E5A3C]">·</span> Lagos
+                  </p>
+                  <a
+                    href="https://wa.me/2349072534867?text=Hi%20Tochukwu%2C%20I%20need%20a%20website%20built%20and%20wanted%20to%20reach%20out"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex w-full items-center justify-between border border-[#1C1A17] bg-[#1C1A17] px-5 py-4 text-[13px] tracking-[0.02em] text-[#F5F2EB] transition-colors hover:bg-[#9E5A3C] hover:border-[#9E5A3C]"
+                  >
+                    <span>Start a conversation</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                </div>
+              </motion.aside>
+            </div>
           )}
         </AnimatePresence>
       </header>
