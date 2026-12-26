@@ -214,7 +214,6 @@ export function WorksPage() {
                         fallbackTitle={project.title}
                         aspectClass={aspectClass}
                         imgClassName="group-hover:scale-[1.03]"
-                        priority={index < 2}
                       />
                     </PlateInspectWrapper>
 

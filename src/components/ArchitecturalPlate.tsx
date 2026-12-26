@@ -184,6 +184,8 @@ export function MediaFrame({
         alt={alt}
         referrerPolicy="no-referrer"
         loading={priority ? 'eager' : 'lazy'}
+        decoding="async"
+        fetchPriority={priority ? 'high' : 'auto'}
         onError={() => setHasError(true)}
         className={`w-full h-full object-cover transition-transform duration-700 ease-out ${imgClassName}`}
       />

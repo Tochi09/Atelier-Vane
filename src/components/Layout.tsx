@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
+import { ArrowUpRight } from 'lucide-react';
 import { EASE_ARCHITECTURAL, ReadingProgressBar } from './MotionPrimitives';
 
 interface LayoutProps {
@@ -219,7 +220,11 @@ export function Layout({ children }: LayoutProps) {
                     className="flex w-full items-center justify-between border border-[#1C1A17] bg-[#1C1A17] px-5 py-4 text-[13px] tracking-[0.02em] text-[#F5F2EB] transition-colors hover:bg-[#9E5A3C] hover:border-[#9E5A3C]"
                   >
                     <span>Start a conversation</span>
-                    <span aria-hidden="true">↗</span>
+                    <ArrowUpRight
+                      aria-hidden="true"
+                      className="w-4 h-4 shrink-0"
+                      strokeWidth={1.5}
+                    />
                   </a>
                 </div>
               </motion.aside>
